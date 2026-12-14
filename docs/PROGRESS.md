@@ -1,8 +1,7 @@
 # Progress — 2026-12-14
-- [x] Project scaffold and modules.
-- [x] Shared mapping, dictionary and correction data imported.
-- [x] Pure Kotlin engine and vector conformance test source.
-- [x] Starter IME and setup/test UI.
-- [x] No-INTERNET manifest and backup guard.
-- [ ] Full keyboard features, hardening and release phases.
-- [ ] CI green result and physical device validation.
+- [x] Initial project structure and Gradle modules.
+- [x] Canonical upstream mapping, dictionary and correction data imported.
+- [x] Pure Kotlin/JVM engine and conformance test source.
+- [x] Starter IME, setup UI and no-INTERNET/backup guardrails.
+- [ ] CI build, lint and conformance run green.
+- [ ] Remaining keyboard features, hardening and release phases.
