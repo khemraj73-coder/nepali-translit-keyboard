@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+type: software
+title: "Nepali Translit Keyboard"
+authors:
+  - family-names: Bhattarai
+    given-names: Khemraj
+version: 0.1.0
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/khemraj73-coder/nepali-translit-keyboard"

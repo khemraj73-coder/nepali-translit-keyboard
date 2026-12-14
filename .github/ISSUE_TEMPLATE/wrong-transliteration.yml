@@ -1,0 +1,11 @@
+name: Wrong transliteration
+description: Report a wrong conversion without sharing private input.
+body:
+ - type: input
+   id: roman
+   attributes: {label: Roman example}
+   validations: {required: true}
+ - type: input
+   id: expected
+   attributes: {label: Expected Nepali}
+   validations: {required: true}

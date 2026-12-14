@@ -1,0 +1,6 @@
+name: Layout proposal
+body:
+ - type: textarea
+   id: mapping
+   attributes: {label: Mapping and two references}
+   validations: {required: true}

@@ -1,0 +1,2 @@
+# Shared core
+Canonical source: khemraj73-coder/nepali-translit. Sync mapping.json, dictionary.json and orthography_corrections.json with `python tools/sync-from-translit.py ../nepali-translit`. The Kotlin port mirrors the Python longest-match tokenizer, dictionary precedence, strict/lenient suffix logic, exact-word corrections, locative fusion and protected-token behavior. Keep test vectors synchronized. Prefix candidates are a UI extension. Current upstream Python does not implement uppercase retroflex distinctions, so this project does not invent them.

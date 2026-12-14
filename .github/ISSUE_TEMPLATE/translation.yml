@@ -1,0 +1,6 @@
+name: Translation proposal
+body:
+ - type: textarea
+   id: review
+   attributes: {label: Proposed string and reviewer evidence}
+   validations: {required: true}
