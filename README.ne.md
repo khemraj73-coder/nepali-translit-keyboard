@@ -2,8 +2,22 @@
 
 **Created and maintained by Khemraj Bhattarai**
 
-रोमन नेपाली लेख्दा देवनागरीमा रूपान्तरण गर्ने अफलाइन Android किबोर्ड। यसको mapping, dictionary र शुद्धलेखन सुधार डाटा nepali-translit परियोजनासँग साझा हुन्छ।
+रोमन नेपाली लेख्दा देवनागरीमा रूपान्तरण गर्ने अफलाइन Android किबोर्ड। यसको mapping, dictionary र शुद्धलेखन सुधार डाटा [nepali-translit](https://github.com/khemraj73-coder/nepali-translit) परियोजनासँग साझा हुन्छ।
 
-INTERNET अनुमति, tracking वा cloud छैन। व्यक्तिगत सुधार फोनको निजी storage मा राखिन्छ। किबोर्डले टाइप गरिएको पाठ देख्न सक्ने भएकाले संवेदनशील विवरणमा सावधानी अपनाउनुहोस्।
+## हालको अवस्था
 
-यो source preview हो; वास्तविक Android उपकरण परीक्षण र हस्ताक्षरित release बाँकी छन्। MIT लाइसेन्स; कुनै वारेन्टीबिना उपलब्ध।
+GitHub Actions मा JVM conformance tests, Android lint र debug APK build सफल भएका छन्। APK पछिल्लो [CI run](https://github.com/khemraj73-coder/nepali-translit-keyboard/actions/runs/49214973021) को `keyboard-debug-apk` artifact मा उपलब्ध छ। यो प्रारम्भिक preview हो, stable public release होइन।
+
+## गोपनीयता
+
+INTERNET अनुमति, tracking वा cloud छैन। किबोर्डले टाइप गरिएको पाठ देख्न सक्ने भएकाले संवेदनशील विवरणमा सावधानी अपनाउनुहोस्।
+
+## सम्पर्क
+
+Khemraj Bhattarai · Khemraj73@gmail.com
+
+MIT लाइसेन्स; कुनै वारेन्टीबिना उपलब्ध।
+
+---
+
+Created and maintained by Khemraj Bhattarai.
