@@ -25,18 +25,18 @@ class NepaliInputMethodService:InputMethodService(){
  override fun onFinishInput(){currentInputConnection?.finishComposingText();raw.clear();super.onFinishInput()}
 }
 private class CanvasKeys(ctx:android.content.Context,val press:(String)->Unit):View(ctx){
- private val p=Paint(3);private val rows=listOf("qwertyuiop","asdfghjkl","zxcvbnm")
+ private val p=Paint(3);private val rows=listOf("qwertyuiop","asdfghjkl","zxcvbnm").map{row->row.map{it.toString()}}
  private companion object { val SPECIAL_KEYS=arrayOf("⌫","space","↵") }
  override fun onDraw(c:Canvas){
   c.drawColor(Color.rgb(232,235,241));val h=height/4f
   p.textSize=28f
-  rows.forEachIndexed{r,s->val w=width/s.length.toFloat();s.forEachIndexed{i,ch->
+  rows.forEachIndexed{r,s->val w=width/s.size.toFloat();s.forEachIndexed{i,label->
    p.color=Color.WHITE;c.drawRoundRect(i*w+3,r*h+4,(i+1)*w-3,(r+1)*h-5,10f,10f,p)
-   p.color=Color.DKGRAY;val label=ch.toString();c.drawText(label,i*w+w/2-p.measureText(label)/2,r*h+h/2+10,p)
+   p.color=Color.DKGRAY;c.drawText(label,i*w+w/2-p.measureText(label)/2,r*h+h/2+10,p)
   }}
   val w=width/3f
   p.textSize=20f
   SPECIAL_KEYS.forEachIndexed{i,label->p.color=Color.WHITE;c.drawRoundRect(i*w+3,3*h+4,(i+1)*w-3,height.toFloat()-4f,10f,10f,p);p.color=Color.DKGRAY;c.drawText(label,i*w+w/2-p.measureText(label)/2,3*h+(height-3*h)/2+7,p)}
  }
- override fun onTouchEvent(e:MotionEvent):Boolean{if(e.action==MotionEvent.ACTION_UP){val h=height/4f;if(e.y>=3*h){val i=(e.x/(width/3f)).toInt().coerceIn(0,2);press(SPECIAL_KEYS[i])}else{val r=(e.y/h).toInt().coerceIn(0,2);val s=rows[r];val i=(e.x/width*s.length).toInt().coerceIn(0,s.lastIndex);press(s[i].toString())}};return true}
+ override fun onTouchEvent(e:MotionEvent):Boolean{if(e.action==MotionEvent.ACTION_UP){val h=height/4f;if(e.y>=3*h){val i=(e.x/(width/3f)).toInt().coerceIn(0,2);press(SPECIAL_KEYS[i])}else{val r=(e.y/h).toInt().coerceIn(0,2);val s=rows[r];val i=(e.x/width*s.length).toInt().coerceIn(0,s.lastIndex);press(s[i])}};return true}
 }
