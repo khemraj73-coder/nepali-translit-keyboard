@@ -38,5 +38,5 @@ private class CanvasKeys(ctx:android.content.Context,val press:(String)->Unit):V
   p.textSize=20f
   SPECIAL_KEYS.forEachIndexed{i,label->p.color=Color.WHITE;c.drawRoundRect(i*w+3,3*h+4,(i+1)*w-3,height.toFloat()-4f,10f,10f,p);p.color=Color.DKGRAY;c.drawText(label,i*w+w/2-p.measureText(label)/2,3*h+(height-3*h)/2+7,p)}
  }
- override fun onTouchEvent(e:MotionEvent):Boolean{if(e.action==MotionEvent.ACTION_UP){val h=height/4f;if(e.y>=3*h){val i=(e.x/(width/3f)).toInt().coerceIn(0,2);press(SPECIAL_KEYS[i])}else{val r=(e.y/h).toInt().coerceIn(0,2);val s=rows[r];val i=(e.x/width*s.length).toInt().coerceIn(0,s.lastIndex);press(s[i])}};return true}
+ override fun onTouchEvent(e:MotionEvent):Boolean{if(e.action==MotionEvent.ACTION_UP){val h=height/4f;if(e.y>=3*h){val i=(e.x/(width/3f)).toInt().coerceIn(0,2);press(SPECIAL_KEYS[i])}else{val r=(e.y/h).toInt().coerceIn(0,2);val s=rows[r];val i=(e.x/width*s.size).toInt().coerceIn(0,s.lastIndex);press(s[i])}};return true}
 }
