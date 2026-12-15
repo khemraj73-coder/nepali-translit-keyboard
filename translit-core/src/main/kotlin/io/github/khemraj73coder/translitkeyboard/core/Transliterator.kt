@@ -21,8 +21,12 @@ object Transliterator {
     private val special by lazy { section("special") }
     private val pattern = Regex("(\\{[^}]*\\}|https?://\\S+|www\\.\\S+|[A-Za-z~]+(?:'[A-Za-z]+)?|\\d+(?:[.,:/-]\\d+)*|\\s+|[^A-Za-z]+)")
     private val locative = Regex("(?i)\\b([a-z]+)(\\s+)ma\\b")
-    private fun tokenize(input: String, table: Map<String,String>): List<String> {
-        val keys=table.keys.sortedByDescending { it.length }; val out=mutableListOf<String>(); var i=0
+    // The mapping is immutable for the lifetime of the process. Prepare its
+    // longest-first token order once instead of sorting it for every typed word.
+    private val wordMapping by lazy { vowels + consonants + special }
+    private val wordKeys by lazy { wordMapping.keys.sortedByDescending { it.length } }
+    private fun tokenize(input: String, keys: List<String>): List<String> {
+        val out=mutableListOf<String>(); var i=0
         while(i<input.length) { val k=keys.firstOrNull { input.startsWith(it,i) }; if(k==null){out+=input[i].toString();i++}else{out+=k;i+=k.length} }
         return out
     }
@@ -36,7 +40,7 @@ object Transliterator {
             s.endsWith("cha")&&s.length>3 -> s.dropLast(3)+"chha"
             else -> s
         }
-        val ts=tokenize(s,vowels+consonants+special); val out=StringBuilder(); var i=0
+        val ts=tokenize(s,wordKeys); val out=StringBuilder(); var i=0
         while(i<ts.size) {
             val t=ts[i]; val next=ts.getOrNull(i+1)
             when {
