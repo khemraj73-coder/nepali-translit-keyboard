@@ -18,6 +18,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -62,8 +63,9 @@ private fun SetupScreen(resumeTick: Int) {
     }
     val mode = if (modeName == "strict") Mode.STRICT else Mode.LENIENT
 
-    val systemDark = (LocalContext.current.resources.configuration.uiMode and
-        Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    val configuration = LocalConfiguration.current
+    val systemDark = (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+        Configuration.UI_MODE_NIGHT_YES
     val dark = when (themeName) {
         "dark" -> true
         "light" -> false
