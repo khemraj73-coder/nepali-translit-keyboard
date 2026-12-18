@@ -35,7 +35,7 @@ jobs:
       - name: Lint
         run: |
           gradle :app:lint > /tmp/gradle-lint.log 2>&1 || {
-            grep -E "error:|Error|FAILED|What went wrong|Execution failed|Lint found" /tmp/gradle-lint.log | head -40 | sed 's/^/::error::/'
+            tail -80 /tmp/gradle-lint.log | sed 's/^/::error::/'
             grep -h "severity=\"error\"" app/build/reports/lint-results-*.xml 2>/dev/null | head -20 | sed 's/^/::error::/'
             exit 1
           }
