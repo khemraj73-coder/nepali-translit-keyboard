@@ -26,7 +26,25 @@ jobs:
         run: |
           ! grep -RniE 'uses-permission[^>]+INTERNET' --include='AndroidManifest.xml' .
           grep -q 'allowBackup="false"' app/src/main/AndroidManifest.xml
-      - run: gradle :ime:test :app:lint :app:assembleDebug :app:bundleDebug
+      - name: Unit tests (IME policy)
+        run: |
+          gradle :ime:test > /tmp/gradle-ime.log 2>&1 || {
+            grep -E "error:|e: |FAILED|What went wrong|Execution failed|Unresolved" /tmp/gradle-ime.log | head -40 | sed 's/^/::error::/'
+            exit 1
+          }
+      - name: Lint
+        run: |
+          gradle :app:lint > /tmp/gradle-lint.log 2>&1 || {
+            grep -E "error:|Error|FAILED|What went wrong|Execution failed|Lint found" /tmp/gradle-lint.log | head -40 | sed 's/^/::error::/'
+            grep -h "severity=\"error\"" app/build/reports/lint-results-*.xml 2>/dev/null | head -20 | sed 's/^/::error::/'
+            exit 1
+          }
+      - name: Build debug APK + AAB
+        run: |
+          gradle :app:assembleDebug :app:bundleDebug > /tmp/gradle-build.log 2>&1 || {
+            grep -E "error:|e: |FAILED|What went wrong|Execution failed|Unresolved" /tmp/gradle-build.log | head -40 | sed 's/^/::error::/'
+            exit 1
+          }
       - name: Verify merged manifest (no INTERNET)
         run: |
           if grep -RniE 'uses-permission[^>]+INTERNET' app/build/intermediates/merged_manifest; then exit 1; fi
