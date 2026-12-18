@@ -15,7 +15,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
-import android.view.inputmethodservice.InputMethodService
+import android.inputmethodservice.InputMethodService
 import android.widget.Button
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
