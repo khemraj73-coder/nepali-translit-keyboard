@@ -35,8 +35,9 @@ jobs:
       - name: Lint
         run: |
           gradle :app:lint > /tmp/gradle-lint.log 2>&1 || {
-            tail -80 /tmp/gradle-lint.log | sed 's/^/::error::/'
-            grep -h "severity=\"error\"" app/build/reports/lint-results-*.xml 2>/dev/null | head -20 | sed 's/^/::error::/'
+            echo "::group::Lint failure diagnostics"
+            grep -n -i -E -A8 -B5 "error|failed|exception|what went wrong|lint found" /tmp/gradle-lint.log | tail -100
+            echo "::endgroup::"
             exit 1
           }
       - name: Build debug APK + AAB
