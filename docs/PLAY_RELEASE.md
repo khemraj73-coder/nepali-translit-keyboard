@@ -1,8 +1,10 @@
 # Google Play release guide
 
 Step-by-step checklist for publishing Nepali Translit Keyboard on Google Play.
-Code is production-ready; the steps below are the manual Play Console actions
-that cannot be automated from this repository.
+The debug build and automated CI checks pass. A signed release build and
+physical-device QA are still pending; complete those before Play submission.
+The remaining steps include manual Play Console actions that cannot be
+automated from this repository.
 
 ## 1. One-time setup
 
