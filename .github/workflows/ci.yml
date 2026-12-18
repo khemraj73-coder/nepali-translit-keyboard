@@ -53,6 +53,16 @@ jobs:
             grep -E "error:|e: |FAILED|What went wrong|Execution failed|Unresolved" /tmp/gradle-build.log | head -40 | sed 's/^/::error::/'
             exit 1
           }
+      - name: Build unsigned release candidates
+        run: |
+          gradle :app:assembleRelease :app:bundleRelease > /tmp/gradle-release.log 2>&1 || {
+            grep -n -i -E -A8 -B5 "error|failed|exception|what went wrong|unresolved" /tmp/gradle-release.log | tail -100
+            exit 1
+          }
+      - name: Verify release artifacts
+        run: |
+          test -f app/build/outputs/apk/release/app-release-unsigned.apk
+          test -f app/build/outputs/bundle/release/app-release.aab
       - name: Verify merged manifest (no INTERNET)
         run: |
           if grep -RniE 'uses-permission[^>]+INTERNET' app/build/intermediates/merged_manifest; then exit 1; fi
