@@ -38,7 +38,7 @@ jobs:
             echo "::group::Lint failure diagnostics"
             grep -n -i -E -A8 -B5 "error|failed|exception|what went wrong|lint found" /tmp/gradle-lint.log | tail -100
             echo "::endgroup::"
-            echo "Lint failed; continuing to build so compiler diagnostics are available."
+            exit 1
           }
       - name: Upload lint diagnostics
         if: always()

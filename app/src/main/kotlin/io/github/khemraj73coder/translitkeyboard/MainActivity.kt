@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Khemraj Bhattarai
 package io.github.khemraj73coder.translitkeyboard
 
+import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.net.Uri
@@ -110,7 +111,7 @@ private fun SetupCard(resumeTick: Int) {
     val context = LocalContext.current
     val imm = remember { context.getSystemService(InputMethodManager::class.java) }
     // resumeTick is read so status refreshes when returning from Settings.
-    val enabled = resumeTick >= 0 && imm.enabledInputMethods.any { it.id == SERVICE_ID }
+    val enabled = resumeTick >= 0 && imm.enabledInputMethodList.any { it.id == SERVICE_ID }
     val selected = resumeTick >= 0 &&
         Settings.Secure.getString(context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
             ?.contains(SERVICE_ID) == true
