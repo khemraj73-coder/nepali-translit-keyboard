@@ -1,0 +1,7 @@
+First production release.
+
+• Full keyboard: QWERTY, shift, symbols, candidate strip, English mode
+• Dictionary-backed Roman Nepali to Devanagari transliteration
+• Strict/Lenient modes, locative fusion, hardware keyboard support
+• Password fields stay plain English; no internet permission, nothing learned
+• Light/dark/system themes and key vibration setting

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nepali Translit Keyboard</string>
+    <string name="ime_description">Offline Roman Nepali to Devanagari keyboard. No internet permission; all conversion happens on this device.</string>
+</resources>

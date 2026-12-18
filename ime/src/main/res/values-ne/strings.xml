@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">नेपाली ट्रान्सलिट कीबोर्ड</string>
+    <string name="ime_description">रोमन नेपालीबाट देवनागरी लेख्ने अफलाइन किबोर्ड। इन्टरनेट अनुमति छैन; सबै रूपान्तरण यही उपकरणमा हुन्छ।</string>
+</resources>

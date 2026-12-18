@@ -1,0 +1,21 @@
+Type Roman Nepali, get Devanagari — offline and private.
+
+Nepali Translit Keyboard converts Roman Nepali (like "ma ghar jaanchu") into Devanagari ("म घर जान्छु") as you type, with live candidates, a full QWERTY layout, symbols, shift for uppercase markers (M for ं, H for ः), and an English mode toggle.
+
+PRIVATE BY DESIGN
+• No internet permission — the app cannot connect to anything
+• No ads, no analytics, no tracking, no accounts
+• Nothing is learned, stored or transmitted; conversion happens on your device
+• Password and PIN fields always use plain English
+• Android backup is disabled
+
+FEATURES
+• Dictionary-backed transliteration shared with the nepali-translit project
+• Live candidate strip with dictionary completions
+• Strict and Lenient modes (जान्चु / जान्छु)
+• Locative fusion for known words (ghar ma → घरमा)
+• Symbols layer, long-press backspace repeat, hardware keyboard support
+• Light, dark and system themes; key vibration toggle
+• Works offline on Android 7.0 and newer
+
+Created and maintained by Khemraj Bhattarai. MIT licensed.

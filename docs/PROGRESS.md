@@ -1,10 +1,13 @@
-# Progress — 2026-12-14
+# Progress — 2026-12-18 (v1.0.0)
 
 - [x] Phase 1: project foundation, shared JSON import, Kotlin/JVM engine and conformance tests.
-- [x] Phase 1 CI: JVM tests pass; Android lint and debug APK assembly pass; merged manifest privacy gate passes.
-- [ ] Phase 2: prefix typing, candidate ranking, local dictionary and undo.
-- [ ] Phase 3–5: complete IME layouts, accessibility, setup/settings and dictionary manager.
-- [ ] Phase 6: password/incognito hardening and physical-device QA.
-- [ ] Phase 7: signed release and F-Droid metadata.
-- [ ] Phase 8: community polish.
-- Device, rotation, foldable and TalkBack validation remains unperformed.
+- [x] Phase 2: prefix composition, candidates, undo-equivalent backspace handling (no learning by design).
+- [x] Phase 3: IME composing, commit, backspace, editor actions and password behavior hardened.
+- [~] Phase 4: English + symbols layouts done; Traditional Nepali layout still needs two independent references before enabling.
+- [x] Phase 5: setup/settings, themes, EN/NE localization.
+- [~] Phase 6: code hardening done (password/incognito/selection/privacy); physical-device, rotation, TalkBack and latency QA still pending — see QA_CHECKLIST.
+- [x] Phase 7: signed release pipeline (AAB + APK), Play assets, F-Droid metadata, release notes. Play Console submission is manual (docs/PLAY_RELEASE.md).
+- [x] Phase 8: README/NE docs, screenshots, guides.
+
+Device, rotation, foldable and TalkBack validation remains unperformed and is
+required before Play submission. See docs/QA_CHECKLIST.md.

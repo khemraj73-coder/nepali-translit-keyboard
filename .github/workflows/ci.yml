@@ -1,34 +1,40 @@
 name: Android CI
 on: [push, pull_request]
-permissions: {contents: read}
+permissions: { contents: read }
 jobs:
- jvm:
-  runs-on: ubuntu-latest
-  steps:
-   - uses: actions/checkout@v4
-   - uses: actions/setup-java@v4
-     with: {distribution: temurin, java-version: '17'}
-   - uses: gradle/actions/setup-gradle@v4
-     with: {gradle-version: '9.6.0'}
-   - run: gradle :translit-core:test
- android:
-  runs-on: ubuntu-latest
-  steps:
-   - uses: actions/checkout@v4
-   - uses: actions/setup-java@v4
-     with: {distribution: temurin, java-version: '17'}
-   - uses: gradle/actions/setup-gradle@v4
-     with: {gradle-version: '9.6.0'}
-   - uses: android-actions/setup-android@v3
-     with: {packages: platform-tools}
-   - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-   - name: Privacy gate
-     run: |
-      ! grep -RniE 'uses-permission[^>]+INTERNET' --include='AndroidManifest.xml' .
-      grep -q 'allowBackup="false"' app/src/main/AndroidManifest.xml
-   - run: gradle :app:lint :app:assembleDebug
-   - name: Verify merged manifest
-     run: |
-      if grep -RniE 'uses-permission[^>]+INTERNET' app/build/intermediates/merged_manifest; then exit 1; fi
-   - uses: actions/upload-artifact@v4
-     with: {name: keyboard-debug-apk, path: app/build/outputs/apk/debug/*.apk}
+  jvm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.6.0' }
+      - run: gradle :translit-core:test
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.6.0' }
+      - uses: android-actions/setup-android@v3
+        with: { packages: platform-tools }
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Privacy gate (source)
+        run: |
+          ! grep -RniE 'uses-permission[^>]+INTERNET' --include='AndroidManifest.xml' .
+          grep -q 'allowBackup="false"' app/src/main/AndroidManifest.xml
+      - run: gradle :ime:test :app:lint :app:assembleDebug :app:bundleDebug
+      - name: Verify merged manifest (no INTERNET)
+        run: |
+          if grep -RniE 'uses-permission[^>]+INTERNET' app/build/intermediates/merged_manifest; then exit 1; fi
+      - name: Verify artifacts
+        run: |
+          test -f app/build/outputs/apk/debug/app-debug.apk
+          test -f app/build/outputs/bundle/debug/app-debug.aab
+      - uses: actions/upload-artifact@v4
+        with: { name: keyboard-debug-apk, path: app/build/outputs/apk/debug/*.apk }
+      - uses: actions/upload-artifact@v4
+        with: { name: keyboard-debug-aab, path: app/build/outputs/bundle/debug/*.aab }

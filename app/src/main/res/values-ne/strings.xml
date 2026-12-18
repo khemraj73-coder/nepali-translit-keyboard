@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">नेपाली ट्रान्सलिट कीबोर्ड</string>
+    <string name="ime_description">रोमन नेपालीबाट देवनागरी लेख्ने अफलाइन किबोर्ड। इन्टरनेट अनुमति छैन; सबै रूपान्तरण यही उपकरणमा हुन्छ।</string>
+    <string name="tagline">Roman लेख्नुहोस्, नेपाली पाउनुहोस्। अफलाइन र निजी।</string>
+    <string name="setup_title">सेटअप</string>
+    <string name="step1_enable">१. किबोर्ड सक्षम गर्नुहोस्</string>
+    <string name="step2_select">२. किबोर्ड चयन गर्नुहोस्</string>
+    <string name="status_done">भयो</string>
+    <string name="status_todo">बाँकी</string>
+    <string name="test_title">परीक्षण</string>
+    <string name="test_hint">रोमन नेपाली</string>
+    <string name="copy">प्रतिलिपि</string>
+    <string name="clear">साफ</string>
+    <string name="example_line">ma → म · ghar → घर · timi → तिमी · jaanchu → जान्छु</string>
+    <string name="settings_title">सेटिङ</string>
+    <string name="mode_label">रूपान्तरण मोड</string>
+    <string name="mode_lenient">Lenient (जान्छु)</string>
+    <string name="mode_strict">Strict (जान्चु)</string>
+    <string name="haptics_label">कुञ्जी कम्पन</string>
+    <string name="theme_label">थिम</string>
+    <string name="theme_system">प्रणाली</string>
+    <string name="theme_light">उज्यालो</string>
+    <string name="theme_dark">अँध्यारो</string>
+    <string name="privacy_title">गोपनीयता</string>
+    <string name="privacy_text">इन्टरनेट अनुमति, analytics, विज्ञापन वा tracking छैन। सबै रूपान्तरण यही उपकरणमा हुन्छ र केही भण्डारण वा सिकाइँदैन। Android backup असक्षम छ।</string>
+    <string name="password_note">पासवर्ड क्षेत्रमा सधैं साधारण English प्रयोग हुन्छ। किबोर्डले टाइप गरिएको पाठ देख्न सक्ने भएकाले गोप्य विवरणमा सावधानी अपनाउनुहोस्।</string>
+    <string name="privacy_button">गोपनीयता नीति पढ्नुहोस्</string>
+    <string name="about_title">बारेमा</string>
+    <string name="version_label">संस्करण</string>
+    <string name="author_line">Khemraj Bhattarai द्वारा सिर्जना र मर्मत · MIT</string>
+</resources>

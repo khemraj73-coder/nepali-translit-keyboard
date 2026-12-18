@@ -1,5 +1,8 @@
 # Final report — 2026-12-14
 
+> Superseded by CHANGELOG 1.0.0 (2026-12-18): full IME rewrite, signed
+> release pipeline and Play assets. This file is kept as a historical record.
+
 ## Delivered
 - Multi-module Android project: pure Kotlin/JVM translit-core, Android IME library and Compose setup app.
 - Shared mapping.json, dictionary.json and orthography_corrections.json imported from nepali-translit, with upstream attribution and MIT notices preserved.

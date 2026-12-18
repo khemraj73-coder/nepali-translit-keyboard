@@ -1,0 +1,21 @@
+Categories:
+  - Connectivity
+License: MIT
+SourceCode: https://github.com/khemraj73-coder/nepali-translit-keyboard
+IssueTracker: https://github.com/khemraj73-coder/nepali-translit-keyboard/issues
+Summary: Offline Roman Nepali to Devanagari keyboard
+Description: |
+  Type Roman Nepali and get Devanagari as you type. No internet permission,
+  no ads, no tracking; nothing is learned or stored. Password fields stay
+  plain English. Dictionary-backed transliteration shared with the
+  nepali-translit project.
+AntiFeatures: None
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: v1.0.0
+    subdir: .
+    gradle:
+      - app
+AutoUpdateMode: None
+UpdateCheckMode: None

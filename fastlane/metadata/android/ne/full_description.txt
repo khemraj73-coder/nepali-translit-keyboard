@@ -1,0 +1,21 @@
+Roman नेपाली लेख्नुहोस्, देवनागरी पाउनुहोस् — अफलाइन र निजी।
+
+नेपाली ट्रान्सलिट कीबोर्डले रोमन नेपाली ("ma ghar jaanchu") लाई टाइप गर्दै गर्दै देवनागरी ("म घर जान्छु") मा रूपान्तरण गर्छ। लाइभ candidate हरू, पूर्ण QWERTY layout, symbols, ठूला अक्षरका लागि shift (M = ं, H = ः) र English mode toggle सहित।
+
+गोपनीयता नै डिजाइन हो
+• इन्टरनेट अनुमति छैन — एपले केहीसँग जडान गर्न सक्दैन
+• विज्ञापन, analytics, tracking वा account छैन
+• केही सिकाइँदैन, भण्डारण वा प्रसारण हुँदैन; रूपान्तरण तपाईंको उपकरणमै हुन्छ
+• पासवर्ड र PIN क्षेत्रमा सधैं साधारण English
+• Android backup असक्षम छ
+
+विशेषताहरू
+• nepali-translit परियोजनासँग साझा dictionary-आधारित रूपान्तरण
+• dictionary completion सहितको लाइभ candidate strip
+• Strict र Lenient मोड (जान्चु / जान्छु)
+• चिनिएका शब्दका लागि locative fusion (ghar ma → घरमा)
+• Symbols layer, long-press backspace repeat, hardware keyboard समर्थन
+• Light, dark र system theme; key vibration toggle
+• Android 7.0 र माथि अफलाइन काम गर्छ
+
+Khemraj Bhattarai द्वारा सिर्जना र मर्मत। MIT लाइसेन्स।

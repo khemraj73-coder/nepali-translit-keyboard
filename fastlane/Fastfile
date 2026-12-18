@@ -1,0 +1,25 @@
+# fastlane supply lanes for Google Play uploads.
+# Requires: fastlane gem, a Play Console service account JSON in
+# $PLAY_JSON_KEY (see docs/PLAY_RELEASE.md). Builds are produced by the
+# GitHub Release workflow; these lanes upload the signed AAB.
+default_platform(:android)
+
+platform :android do
+  desc "Upload AAB to the internal track (draft)"
+  lane :internal do
+    upload_to_play_store(
+      aab: "app/build/outputs/bundle/release/app-release.aab",
+      track: "internal",
+      release_status: "draft"
+    )
+  end
+
+  desc "Upload AAB to the production track (draft)"
+  lane :production do
+    upload_to_play_store(
+      aab: "app/build/outputs/bundle/release/app-release.aab",
+      track: "production",
+      release_status: "draft"
+    )
+  end
+end

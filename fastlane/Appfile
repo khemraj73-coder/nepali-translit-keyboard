@@ -1,0 +1,7 @@
+# Google Play service account. Set PLAY_JSON_KEY to the JSON key file
+# contents (or PLAY_JSON_KEY_PATH to its path) before running supply.
+# See docs/PLAY_RELEASE.md.
+json_key_data = ENV["PLAY_JSON_KEY"]
+json_key = ENV["PLAY_JSON_KEY_PATH"] if json_key_data.nil? || json_key_data.empty?
+
+package_name("io.github.khemraj73coder.translitkeyboard")

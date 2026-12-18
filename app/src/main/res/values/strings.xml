@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nepali Translit Keyboard</string>
+    <string name="ime_description">Offline Roman Nepali to Devanagari keyboard. No internet permission; all conversion happens on this device.</string>
+    <string name="tagline">Type Roman Nepali, get Devanagari. Offline and private.</string>
+    <string name="setup_title">Setup</string>
+    <string name="step1_enable">1. Enable keyboard</string>
+    <string name="step2_select">2. Select keyboard</string>
+    <string name="status_done">Done</string>
+    <string name="status_todo">Not done</string>
+    <string name="test_title">Try it</string>
+    <string name="test_hint">Roman Nepali</string>
+    <string name="copy">Copy</string>
+    <string name="clear">Clear</string>
+    <string name="example_line">ma → म · ghar → घर · timi → तिमी · jaanchu → जान्छु</string>
+    <string name="settings_title">Settings</string>
+    <string name="mode_label">Transliteration mode</string>
+    <string name="mode_lenient">Lenient (जान्छु)</string>
+    <string name="mode_strict">Strict (जान्चु)</string>
+    <string name="haptics_label">Key vibration</string>
+    <string name="theme_label">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_text">No internet permission, no analytics, no ads, no tracking. All conversion happens on this device and nothing is stored or learned. Android backup is disabled.</string>
+    <string name="password_note">Password fields always use plain English. A keyboard can see typed text, so be careful with secrets.</string>
+    <string name="privacy_button">Read privacy policy</string>
+    <string name="about_title">About</string>
+    <string name="version_label">Version</string>
+    <string name="author_line">Created and maintained by Khemraj Bhattarai · MIT</string>
+</resources>

@@ -1,0 +1,7 @@
+पहिलो production release।
+
+• पूर्ण किबोर्ड: QWERTY, shift, symbols, candidate strip, English mode
+• Dictionary-आधारित रोमन नेपालीबाट देवनागरी रूपान्तरण
+• Strict/Lenient मोड, locative fusion, hardware keyboard समर्थन
+• पासवर्ड क्षेत्र साधारण English मै रहन्छ; इन्टरनेट अनुमति छैन, केही सिकाइँदैन
+• Light/dark/system theme र key vibration सेटिङ
