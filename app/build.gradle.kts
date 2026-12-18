@@ -9,7 +9,7 @@ android {
     defaultConfig {
         applicationId = "io.github.khemraj73coder.translitkeyboard"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         // Release workflow sets VERSION_CODE / VERSION_NAME from the git tag.
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
         versionName = System.getenv("VERSION_NAME") ?: "1.0.0"
