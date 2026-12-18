@@ -7,6 +7,7 @@
 - [x] Android lint green (`:app:lint`)
 - [x] Merged manifest has no INTERNET (CI gate)
 - [x] Debug APK + AAB build (`:app:assembleDebug :app:bundleDebug`)
+- [x] Unsigned optimized release APK + AAB package build (`:app:assembleRelease :app:bundleRelease`)
 - [ ] Signed release build + signature verification (requires configured GitHub upload-key secrets; not yet run)
 
 ## Device (must complete before Play submission)
