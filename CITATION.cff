@@ -5,7 +5,7 @@ title: "Nepali Translit Keyboard"
 authors:
   - family-names: Bhattarai
     given-names: Khemraj
-version: 0.1.0
-date-released: 2026-12-14
+version: 0.1.1
+date-released: 2026-12-20
 license: MIT
 repository-code: "https://github.com/khemraj73-coder/nepali-translit-keyboard"

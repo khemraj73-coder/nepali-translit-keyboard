@@ -6,7 +6,7 @@ Offline-first Android IME that shares mapping, dictionary and orthography data w
 
 ## Current status
 
-The JVM conformance suite, Android lint and debug APK build pass in GitHub Actions. The APK is available as the `keyboard-debug-apk` artifact on the latest [CI run](https://github.com/khemraj73-coder/nepali-translit-keyboard/actions/runs/49214973021). This is an early preview, not a stable public release.
+The JVM conformance suite, Android lint and debug APK build pass in GitHub Actions. The APK is available as the `keyboard-debug-apk` artifact on the [main CI run](https://github.com/khemraj73-coder/nepali-translit-keyboard/actions/runs/49215215597). This is an early preview, not a stable public release.
 
 ## Privacy
 
