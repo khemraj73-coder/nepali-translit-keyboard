@@ -12,13 +12,19 @@ import io.github.khemraj73coder.translitkeyboard.core.Transliterator
 class NepaliInputMethodService:InputMethodService(){
  private val raw=StringBuilder()
  private var password=false
+ private fun editorAction()=currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION)?:EditorInfo.IME_ACTION_NONE
  override fun onStartInput(attribute:EditorInfo?,restarting:Boolean){super.onStartInput(attribute,restarting);raw.clear();val v=attribute?.inputType?.and(0x000000f0);password=v==0x80||v==0x90||v==0xe0}
  override fun onCreateInputView():View=CanvasKeys(this){key->
   val ic=currentInputConnection?:return@CanvasKeys
-  if(password){if(key=="⌫")ic.deleteSurroundingText(1,0) else if(key=="space")ic.commitText(" ",1) else ic.commitText(key,1)}
+  if(password){when(key){
+   "⌫"->ic.deleteSurroundingText(1,0)
+   "space"->ic.commitText(" ",1)
+   "↵"->ic.performEditorAction(editorAction())
+   else->ic.commitText(key,1)
+  }}
   else when(key){
    "⌫"->{if(raw.isNotEmpty()){raw.deleteCharAt(raw.lastIndex);if(raw.isEmpty())ic.finishComposingText()else ic.setComposingText(Transliterator.translit(raw.toString()),1)}else ic.deleteSurroundingText(1,0)}
-   "space","↵"->{if(raw.isNotEmpty()){ic.commitText(Transliterator.translit(raw.toString()),1);raw.clear()};ic.finishComposingText();if(key=="space")ic.commitText(" ",1)else ic.performEditorAction(currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION)?:EditorInfo.IME_ACTION_NONE)}
+   "space","↵"->{if(raw.isNotEmpty()){ic.commitText(Transliterator.translit(raw.toString()),1);raw.clear()};ic.finishComposingText();if(key=="space")ic.commitText(" ",1)else ic.performEditorAction(editorAction())}
    else->{raw.append(key);ic.setComposingText(Transliterator.translit(raw.toString()),1)}
   }
  }
