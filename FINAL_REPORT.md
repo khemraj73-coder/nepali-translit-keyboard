@@ -19,7 +19,7 @@
 - No physical Android device or emulator QA was performed. Performance has not been benchmarked.
 
 ## Partial / not done
-Prefix composition refinements, candidate strip/ranking, personal dictionary UI and persistence, undo conversion, Traditional Nepali layout, English layout switching, symbol/number layers, alternates, Nepali digits, haptics/sound, themes, import/export, one-handed/tablet layouts, hardware-keyboard handling, selection changes, complete IME action handling, TalkBack audit and rotation/foldable tests remain incomplete. The initial keyboard view is a functional source preview, not a polished full-featured keyboard. No signed APK or stable public release was created.
+Prefix composition refinements, candidate strip/ranking, personal dictionary UI and persistence, undo conversion, Traditional Nepali layout, full English layout features (shift, punctuation, suggestions), symbol/number layers, alternates, Nepali digits, haptics/sound, themes, import/export, one-handed/tablet layouts, hardware-keyboard handling, selection changes, complete IME action handling, TalkBack audit and rotation/foldable tests remain incomplete. The initial keyboard view is a functional source preview, not a polished full-featured keyboard. No signed APK or stable public release was created.
 
 ## Human review
 - Native-speaker review of all Nepali UI and dictionary spellings.

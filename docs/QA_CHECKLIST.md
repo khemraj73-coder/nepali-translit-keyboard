@@ -1,9 +1,12 @@
 # QA checklist
 - [x] JVM conformance green (local Kotlin 2.2.10 run, 2026-12-20: 18/18 shared vectors, strict/lenient, custom dictionary, protected tokens)
-- [x] Android lint green (CI run 49215215597 on main, 2026-12-14)
-- [x] Merged manifest has no INTERNET (CI privacy gate in the same run)
+- [x] Android lint green (local Gradle 9.9.2 build on 2026-12-20 after the 0.1.2 IME changes; previous CI run 49215215597 on main, 2026-12-14)
+- [x] Merged manifest has no INTERNET (CI privacy gate in the same run; re-checked in the local 0.1.2 build output)
+- [x] English-subtype and Canvas-height logic compiled against Android API 36 and pure helpers probed on the JVM (14/14 checks, 2026-12-20)
 - [ ] Install and test Android 7+
 - [ ] Password/incognito editor test
+- [ ] English subtype on device: Latin commit, no composing text, no Devanagari
+- [ ] Keyboard height on phone, tablet and landscape, including large font and display size
 - [ ] Rotation, tablet and TalkBack
 - [ ] Native-speaker review
 - [ ] Signed release verification

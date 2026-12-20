@@ -3,4 +3,4 @@
 - Confirm package ID and product name before publication.
 - Traditional Nepali layout needs two independent reference sources before being enabled.
 - Native-speaker review required for all Nepali content.
-- JDK 21 exists locally, but Gradle and Android SDK are absent; CI and device QA still required.
+- JDK 17 and 21, Gradle 9.9.2 and Android SDK Platform 36 are available locally as of 2026-12-20; CI and device QA still required.
