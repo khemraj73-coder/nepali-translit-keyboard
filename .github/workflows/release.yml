@@ -1,20 +1,60 @@
 name: Release
 on:
- push:
-  tags: ['v*']
-permissions: {contents: write}
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
 jobs:
- build:
-  runs-on: ubuntu-latest
-  steps:
-   - uses: actions/checkout@v4
-   - uses: actions/setup-java@v4
-     with: {distribution: temurin, java-version: '17'}
-   - uses: gradle/actions/setup-gradle@v4
-     with: {gradle-version: '9.6.0'}
-   - uses: android-actions/setup-android@v3
-     with: {packages: platform-tools}
-   - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-   - run: gradle :app:assembleRelease
-   - uses: actions/upload-artifact@v4
-     with: {name: keyboard-release-apk, path: app/build/outputs/apk/release/*.apk}
+  android-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.0'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Run tests and lint
+        run: gradle :translit-core:test :app:lint
+      - name: Build release APK
+        run: gradle :app:assembleRelease
+      - name: Prepare checksums and release notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK"
+          mkdir -p release-assets
+          cp "$APK" "release-assets/Nepali-Translit-Keyboard-${GITHUB_REF_NAME}-unsigned.apk"
+          cd release-assets
+          sha256sum *.apk > SHA256SUMS.txt
+          cat > RELEASE-NOTE.txt <<'EOF'
+          Android release preview.
+          
+          IMPORTANT: This APK is unsigned unless a signing configuration has been explicitly added.
+          It is intended for technical preview/testing, not Play Store publication.
+          Verify SHA256SUMS.txt before installation.
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nepali-translit-android-${{ github.ref_name }}
+          path: release-assets/*
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish GitHub prerelease assets
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Nepali Translit Keyboard ${{ github.ref_name }} (Android Preview)
+          prerelease: true
+          generate_release_notes: true
+          files: |
+            release-assets/*.apk
+            release-assets/SHA256SUMS.txt
+            release-assets/RELEASE-NOTE.txt
