@@ -33,7 +33,7 @@ final class KeyboardViewController: UIInputViewController {
         bottom.addArrangedSubview(makeButton("🌐", action: #selector(nextKeyboard)))
         bottom.addArrangedSubview(makeButton("123", action: #selector(toggleSymbols)))
         bottom.addArrangedSubview(makeButton(",", action: #selector(insertComma)))
-        bottom.addArrangedSubview(makeButton("English / नेपाली", action: #selector(toggleLanguage)))
+        bottom.addArrangedSubview(makeButton("space", action: #selector(insertSpace)))
         bottom.addArrangedSubview(makeButton("।", action: #selector(insertDanda)))
         bottom.addArrangedSubview(makeButton("⏎", action: #selector(insertReturn)))
         root.addArrangedSubview(bottom)
@@ -85,6 +85,7 @@ final class KeyboardViewController: UIInputViewController {
         textDocumentProxy.insertText("")
     }
     @objc private func insertComma() { commitComposition(); textDocumentProxy.insertText(",") }
+    @objc private func insertSpace() { commitComposition(); textDocumentProxy.insertText(" ") }
     @objc private func insertDanda() { commitComposition(); textDocumentProxy.insertText("।") }
     @objc private func insertReturn() { commitComposition(); textDocumentProxy.insertText("\n") }
 
