@@ -56,3 +56,14 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.krbstudio.nepalitranslit.tests
         GENERATE_INFOPLIST_FILE: YES
+schemes:
+  NepaliTranslit:
+    build:
+      targets:
+        NepaliTranslit: all
+        NepaliTranslitTests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - NepaliTranslitTests
