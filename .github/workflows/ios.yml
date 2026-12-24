@@ -25,7 +25,14 @@ jobs:
         run: xcodebuild -project NepaliTranslit.xcodeproj -scheme NepaliTranslit -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
       - name: Run transliteration conformance tests
         working-directory: ios
-        run: xcodebuild -project NepaliTranslit.xcodeproj -scheme NepaliTranslit -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO test
+        run: |
+          xcodebuild -project NepaliTranslit.xcodeproj -scheme NepaliTranslit \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGN_IDENTITY=- \
+            CODE_SIGNING_REQUIRED=YES \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            test
       - name: Archive unsigned device build (not installable IPA)
         working-directory: ios
         run: xcodebuild -project NepaliTranslit.xcodeproj -scheme NepaliTranslit -destination 'generic/platform=iOS' -archivePath build/NepaliTranslit.xcarchive CODE_SIGNING_ALLOWED=NO archive
