@@ -21,7 +21,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.krbstudio.nepalitranslit
-        PRODUCT_NAME: Nepali Translit
+        PRODUCT_NAME: NepaliTranslit
+        INFOPLIST_KEY_CFBundleDisplayName: Nepali Translit
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
@@ -48,7 +49,6 @@ targets:
     platform: iOS
     sources:
       - path: Tests
-      - path: Sources/Shared
       - path: Resources
     dependencies:
       - target: NepaliTranslit
@@ -56,11 +56,14 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.krbstudio.nepalitranslit.tests
         GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/NepaliTranslit.app/NepaliTranslit"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
   NepaliTranslit:
     build:
       targets:
         NepaliTranslit: all
+        NepaliKeyboard: all
         NepaliTranslitTests: [test]
     test:
       config: Debug
