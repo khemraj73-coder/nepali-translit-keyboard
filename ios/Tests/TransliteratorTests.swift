@@ -2,7 +2,9 @@
 import XCTest
 @testable import NepaliTranslit
 
-private final class TestBundleToken {}\n\nfinal class TransliteratorTests: XCTestCase {
+private final class TestBundleToken {}
+
+final class TransliteratorTests: XCTestCase {
     private struct Vector: Decodable { let input: String; let expected: String }
 
     func testSharedConformanceVectors() throws {
