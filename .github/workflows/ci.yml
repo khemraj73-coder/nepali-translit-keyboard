@@ -32,3 +32,15 @@ jobs:
       if grep -RniE 'uses-permission[^>]+INTERNET' app/build/intermediates/merged_manifest; then exit 1; fi
    - uses: actions/upload-artifact@v4
      with: {name: keyboard-debug-apk, path: app/build/outputs/apk/debug/*.apk}
+ web:
+  runs-on: ubuntu-latest
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/setup-node@v4
+     with: {node-version: '22'}
+   - name: Web engine conformance (shared vectors, data sync)
+     run: node web/test/conformance.mjs
+   - name: Web privacy gate (no external URLs loaded)
+     run: |
+      ! grep -nE '(src|href)="https?://' web/index.html
+      ! grep -nE "fetch\(['\"]https?://" web/*.js

@@ -1,20 +1,99 @@
 name: Release
+# On a v* tag: build every platform, then publish one GitHub Release with all files.
 on:
- push:
-  tags: ['v*']
-permissions: {contents: write}
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
- build:
-  runs-on: ubuntu-latest
-  steps:
-   - uses: actions/checkout@v4
-   - uses: actions/setup-java@v4
-     with: {distribution: temurin, java-version: '17'}
-   - uses: gradle/actions/setup-gradle@v4
-     with: {gradle-version: '9.6.0'}
-   - uses: android-actions/setup-android@v3
-     with: {packages: platform-tools}
-   - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-   - run: gradle :app:assembleRelease
-   - uses: actions/upload-artifact@v4
-     with: {name: keyboard-release-apk, path: app/build/outputs/apk/release/*.apk}
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '9.6.0'}
+      - uses: android-actions/setup-android@v3
+        with: {packages: platform-tools}
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Tests, lint and debug build
+        run: gradle :translit-core:test :app:lint :app:assembleDebug
+      - name: Unsigned release build (optional)
+        continue-on-error: true
+        run: gradle :app:assembleRelease
+      - name: Collect APKs
+        shell: bash
+        run: |
+          set -euo pipefail
+          V="${GITHUB_REF_NAME#v}"
+          mkdir -p out
+          # Debug-signed preview: installable on a phone for testing.
+          cp app/build/outputs/apk/debug/*.apk "out/KRB-Nepali-Keyboard-${V}-android-preview.apk"
+          # Unsigned release build: for anyone who signs it with their own key.
+          REL="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit 2>/dev/null || true)"
+          if [ -n "$REL" ]; then cp "$REL" "out/KRB-Nepali-Keyboard-${V}-android-release-unsigned.apk"; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: android, path: out/*, if-no-files-found: error}
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node web/test/conformance.mjs
+      - name: Zip offline web app
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          mkdir -p out
+          (cd web && zip -qr "../out/KRB-Nepali-Keyboard-${V}-web.zip" . -x 'test/*' 'package.json')
+      - uses: actions/upload-artifact@v4
+        with: {name: web, path: out/*, if-no-files-found: error}
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Build desktop app (Electron)
+        shell: bash
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm install --no-audit --no-fund
+          npm run dist
+      - name: Collect files
+        shell: bash
+        run: |
+          mkdir -p out
+          cp desktop/release/*.exe desktop/release/*.zip desktop/release/*.dmg desktop/release/*.AppImage desktop/release/*.deb out/ 2>/dev/null || true
+          ls -la out
+          test -n "$(ls out)"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'desktop-${{ matrix.os }}', path: out/*, if-no-files-found: error}
+
+  publish:
+    needs: [android, web, desktop]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: dist, merge-multiple: true}
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS.txt && ls -la
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: KRB Nepali Keyboard ${{ github.ref_name }}
+          body_path: docs/releases/${{ github.ref_name }}.md
+          prerelease: true
+          files: dist/*

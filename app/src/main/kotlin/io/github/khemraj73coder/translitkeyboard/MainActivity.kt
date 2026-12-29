@@ -24,7 +24,7 @@ class MainActivity:ComponentActivity(){
     Text(Transliterator.translit(sample),style=MaterialTheme.typography.headlineMedium)
     Text("गोपनीयता: इन्टरनेट अनुमति छैन। पाठ फोनमै प्रशोधन हुन्छ।")
     Text("ma → म · ghar → घर · timi → तिमी · jaanchu → जान्छु")
-    Text("Created and maintained by Khemraj Bhattarai · MIT")
+    Text("KRB · Khemraj Bhattarai · Khemraj73@gmail.com · MIT")
    }
   }
  }}

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 — 2026-12-29
+- New: **KRB web keyboard** (`web/`), an offline PWA with a JavaScript port of the Kotlin engine that reads the same shared JSON. It passes all 18 shared vectors plus strict/lenient, custom-dictionary and protected-token checks (`node web/test/conformance.mjs`, now a CI job).
+- New: soft-3D "Himalayan dawn" UI with pointer tilt on cards, raised 3D keys showing the Devanagari each key makes, live output, word suggestions from the shared dictionary, a personal dictionary kept on the device, copy and save-as-.txt, Nepali/English UI, light/dark theme. Motion is off under prefers-reduced-motion.
+- New: desktop apps for Windows, macOS and Linux (`desktop/`, Electron) wrapping the web keyboard with all network requests blocked.
+- New: release workflow builds Android (installable debug-signed preview APK, plus unsigned release APK), web zip, and Windows/macOS/Linux installers, then publishes one GitHub Release with SHA256SUMS.
+- Branding: owner's KRB logo as the Android launcher icon, web favicon/PWA icons and desktop icon; "KRB · Khemraj Bhattarai · Khemraj73@gmail.com" in the app footers.
+- Perf: the engine prepares its longest-first token order once (from PR #2).
+- Bundled Noto Sans Devanagari (SIL OFL 1.1) so Devanagari renders on every desktop.
+- Version 0.2.0 (versionCode 4).
+
 ## 0.1.2 — 2026-12-20
 - IME: the declared English subtype now switches to direct Latin pass-through instead of transliterating. Keys commit as typed with no composing text; password fields keep the same direct path, and subtype changes while the keyboard is open are handled.
 - IME: the Canvas keyboard now implements `onMeasure`, deriving its height from four density-aware 56 dp rows (capped by an AT_MOST parent) instead of relying on the parent. Key text, padding and corner radii also scale with density.
