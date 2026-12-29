@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KRB नेपाली किबोर्ड · Nepali Translit Keyboard</title>
+<meta name="description" content="रोमनमा लेख्नुहोस्, देवनागरी पाउनुहोस्। पूर्ण अफलाइन, कुनै ट्र्याकिङ छैन। KRB · Khemraj Bhattarai">
+<meta name="author" content="Khemraj Bhattarai (KRB)">
+<meta name="theme-color" content="#f1f2f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171d" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="sun"></div><div class="ridge r1"></div><div class="ridge r2"></div></div>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="KRB">
+    <img src="icons/icon-192.png" alt="" width="44" height="44">
+    <span><strong data-i18n="appName">KRB नेपाली किबोर्ड</strong><small data-i18n="tagline">रोमनमा लेख्नुहोस्, देवनागरी पाउनुहोस्</small></span>
+  </a>
+  <div class="top-actions">
+    <button class="chip" id="langBtn" type="button" aria-label="Language / भाषा">EN</button>
+    <button class="chip" id="themeBtn" type="button" aria-label="Theme" data-i18n-title="theme">◐</button>
+  </div>
+</header>
+
+<main>
+  <section class="card tilt" id="writer">
+    <div class="card-head">
+      <label for="roman" class="label" data-i18n="romanLabel">रोमन नेपाली</label>
+      <div class="seg" role="radiogroup" aria-label="Mode">
+        <button type="button" role="radio" aria-checked="true" data-mode="lenient" data-i18n="lenient">सहज</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="strict" data-i18n="strict">कडा</button>
+      </div>
+    </div>
+    <textarea id="roman" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-placeholder="placeholder" placeholder="ma ghar jaanchu"></textarea>
+    <div class="suggest" id="suggest" aria-live="polite"></div>
+    <div class="out-wrap">
+      <div class="label" data-i18n="outLabel">देवनागरी</div>
+      <output id="out" class="out" lang="ne" aria-live="polite"></output>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="copyBtn" data-i18n="copy">प्रतिलिपि</button>
+      <button type="button" class="btn" id="saveBtn" data-i18n="save">.txt सेभ</button>
+      <button type="button" class="btn ghost" id="clearBtn" data-i18n="clear">खाली गर्नुहोस्</button>
+    </div>
+  </section>
+
+  <section class="card tilt keyboard-card" aria-label="On-screen keyboard">
+    <div class="kbd" id="kbd"></div>
+  </section>
+
+  <section class="card tilt" id="dictCard">
+    <h2 data-i18n="myDict">मेरो शब्दकोश</h2>
+    <p class="muted" data-i18n="myDictHelp">आफ्नै शब्द थप्नुहोस्। यो यही उपकरणमा मात्र बस्छ।</p>
+    <form id="dictForm" class="dict-form">
+      <input id="dRoman" required maxlength="40" pattern="[A-Za-z']+" data-i18n-placeholder="dRoman" placeholder="roman" aria-label="Roman">
+      <input id="dDev" required maxlength="60" data-i18n-placeholder="dDev" placeholder="देवनागरी" aria-label="Devanagari" lang="ne">
+      <button class="btn primary" type="submit" data-i18n="add">थप्नुहोस्</button>
+    </form>
+    <ul class="dict-list" id="dictList"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="icons/icon-192.png" alt="KRB logo" width="28" height="28">
+  <span>KRB · Khemraj Bhattarai · <a href="mailto:Khemraj73@gmail.com">Khemraj73@gmail.com</a></span>
+  <span class="muted" data-i18n="privacy">अफलाइन · कुनै ट्र्याकिङ छैन · MIT</span>
+  <span class="muted" id="ver"></span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

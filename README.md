@@ -8,6 +8,17 @@ Offline-first Android IME that shares mapping, dictionary and orthography data w
 
 The JVM conformance suite, Android lint and debug APK build pass in GitHub Actions. The APK is available as the `keyboard-debug-apk` artifact on the [main CI run](https://github.com/khemraj73-coder/nepali-translit-keyboard/actions/runs/49215215597). This is an early preview, not a stable public release.
 
+## Platforms
+
+| Platform | What | Where |
+|---|---|---|
+| Android | System keyboard (IME) + setup app | `app/`, `ime/` |
+| Web | Offline PWA keyboard with soft-3D UI | `web/` (open `web/index.html` through any static server) |
+| Windows · macOS · Linux | Desktop app (Electron) over the web keyboard | `desktop/` (`npm install && npm start`) |
+| iOS | In progress (native keyboard extension, PR #6) | — |
+
+Tagged releases attach the Android APK, the web zip and the desktop installers, with SHA256SUMS.
+
 ## Privacy
 
 No INTERNET permission, analytics, tracking or cloud service. Learned corrections are not implemented yet. A keyboard can observe text typed into editors; use caution with sensitive content and verify password behavior on your device.
