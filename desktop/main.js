@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Khemraj Bhattarai (KRB)
 // Desktop shell for Windows, macOS and Linux: serves the offline web keyboard
 // from a private app:// origin so fetch(), ES modules and storage work.
-// No network access, updater, analytics or telemetry.
+// Only network use: an anonymous read of the public GitHub Releases API to offer updates. No telemetry.
 const { app, BrowserWindow, Menu, protocol, net, shell, session } = require("electron");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
@@ -34,7 +34,9 @@ function createWindow() {
 app.whenReady().then(() => {
   // Block every request that is not the bundled app itself.
   session.defaultSession.webRequest.onBeforeRequest((details, cb) => {
-    cb({ cancel: !/^(app|devtools|chrome-extension|data|blob):/.test(details.url) });
+    const ok = /^(app|devtools|chrome-extension|data|blob):/.test(details.url) ||
+      details.url.startsWith("https://api.github.com/repos/khemraj73-coder/nepali-translit-keyboard/releases/latest");
+    cb({ cancel: !ok });
   });
   protocol.handle("app", (request) => {
     const { pathname } = new URL(request.url);

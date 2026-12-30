@@ -44,13 +44,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - run: node web/test/conformance.mjs
-      - name: Zip offline web app
-        run: |
-          V="${GITHUB_REF_NAME#v}"
-          mkdir -p out
-          (cd web && zip -qr "../out/KRB-Nepali-Keyboard-${V}-web.zip" . -x 'test/*' 'package.json')
-      - uses: actions/upload-artifact@v4
-        with: {name: web, path: out/*, if-no-files-found: error}
 
   desktop:
     strategy:
@@ -74,7 +67,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p out
-          cp desktop/release/*.exe desktop/release/*.zip desktop/release/*.dmg desktop/release/*.AppImage desktop/release/*.deb out/ 2>/dev/null || true
+          cp desktop/release/*.exe desktop/release/*.dmg desktop/release/*.AppImage desktop/release/*.deb desktop/release/latest*.yml out/ 2>/dev/null || true
           ls -la out
           test -n "$(ls out)"
       - uses: actions/upload-artifact@v4

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-30
+- New: update popup (GitHub Releases API, skip version), offline/online notice with retry, web reload popup.
+- Release assets are direct app files, no zips.
+- Fit checked 360–1366px.
+
 ## 0.2.0 — 2026-12-29
 - New: **KRB web keyboard** (`web/`), an offline PWA with a JavaScript port of the Kotlin engine that reads the same shared JSON. It passes all 18 shared vectors plus strict/lenient, custom-dictionary and protected-token checks (`node web/test/conformance.mjs`, now a CI job).
 - New: soft-3D "Himalayan dawn" UI with pointer tilt on cards, raised 3D keys showing the Devanagari each key makes, live output, word suggestions from the shared dictionary, a personal dictionary kept on the device, copy and save-as-.txt, Nepali/English UI, light/dark theme. Motion is off under prefers-reduced-motion.
