@@ -2,8 +2,9 @@
 // Copyright (c) 2026 Khemraj Bhattarai (KRB)
 // Web keyboard UI. Everything runs locally; the only storage is this browser's localStorage.
 import { loadEngine } from './engine.js';
+import { startUpdateChecks } from './update.js';
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const $ = (id) => document.getElementById(id);
 const store = {
   get(k, d) { try { const v = localStorage.getItem('krb.kbd.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -19,6 +20,8 @@ const STR = {
     privacy: 'अफलाइन · कुनै ट्र्याकिङ छैन · MIT', copied: 'प्रतिलिपि भयो', cleared: 'खाली भयो', added: 'शब्द थपियो',
     removed: 'हटाइयो', saved: 'फाइल सेभ भयो', theme: 'रङ', words: 'शब्द', chars: 'अक्षर', space: 'खाली ठाउँ',
     copyFail: 'प्रतिलिपि हुन सकेन', remove: 'हटाउनुहोस्', loadFail: 'डेटा लोड हुन सकेन',
+    updTitle: 'नयाँ संस्करण आयो', updNow: 'अहिले अपडेट गर्नुहोस्', updLater: 'पछि', updSkip: 'यो संस्करण छोड्नुहोस्',
+    updReload: 'नयाँ संस्करण तयार छ', reload: 'रिलोड', offlineNote: 'इन्टरनेट छैन — जोडिएपछि आफैं हुन्छ', online: 'इन्टरनेट जोडियो', whatsNew: 'के नयाँ छ',
   },
   en: {
     appName: 'KRB Nepali Keyboard', tagline: 'Type Roman, get Devanagari', romanLabel: 'Roman Nepali',
@@ -28,6 +31,8 @@ const STR = {
     privacy: 'Offline · no tracking · MIT', copied: 'Copied', cleared: 'Cleared', added: 'Word added',
     removed: 'Removed', saved: 'File saved', theme: 'Theme', words: 'words', chars: 'characters', space: 'space',
     copyFail: 'Could not copy', remove: 'Remove', loadFail: 'Could not load data',
+    updTitle: 'New version available', updNow: 'Update now', updLater: 'Later', updSkip: 'Skip this version',
+    updReload: 'A new version is ready', reload: 'Reload', offlineNote: 'No internet — it will happen on its own once connected', online: 'Back online', whatsNew: "What's new",
   },
 };
 
@@ -40,9 +45,9 @@ const t = (k) => STR[lang][k] ?? k;
 
 const roman = $('roman'), out = $('out'), sugg = $('suggest');
 
-function toast(msg) {
+function toast(msg, ms = 1600) {
   const el = $('toast'); el.textContent = msg; el.classList.add('show');
-  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), 1600);
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), ms);
 }
 
 function applyLang() {
@@ -215,8 +220,41 @@ async function main() {
   wire(); setupTilt();
   try { engine = await loadEngine(); } catch (err) { out.textContent = t('loadFail'); console.warn(err); }
   applyLang(); buildKeyboard(); render();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => { /* offline cache is optional */ });
+  setupUpdates();
+}
+
+function dialog(html) {
+  const d = document.createElement('div'); d.className = 'modal'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+  d.innerHTML = '<div class="sheet">' + html + '</div>'; document.body.appendChild(d);
+  requestAnimationFrame(() => d.classList.add('open')); return d;
+}
+const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function showUpdate(info) {
+  const notes = esc(info.notes.split(/\*\*English\*\*/)[lang === 'en' && /\*\*English\*\*/.test(info.notes) ? 1 : 0].replace(/^## .*$/m, '').replace(/\*\*/g, '').trim().slice(0, 700));
+  const d = dialog('<h2>' + t('updTitle') + ' · v' + esc(info.version) + '</h2><h3>' + t('whatsNew') + '</h3><pre class="notes">' + notes +
+    '</pre><div class="row"><a class="btn primary" id="updGo" target="_blank" rel="noopener" href="' + esc(info.direct || info.url) + '">' + t('updNow') +
+    '</a><button class="btn" id="updLater" type="button">' + t('updLater') + '</button><button class="btn ghost" id="updSkip" type="button">' + t('updSkip') + '</button></div>');
+  const close = () => { d.classList.remove('open'); setTimeout(() => d.remove(), 300); };
+  d.querySelector('#updLater').onclick = close;
+  d.querySelector('#updGo').addEventListener('click', () => setTimeout(close, 400));
+  d.querySelector('#updSkip').onclick = () => { store.set('skip', info.version); close(); };
+}
+
+function setupUpdates() {
+  startUpdateChecks({ current: VERSION, skipped: () => store.get('skip', ''), ui: { show: showUpdate, offline: (off) => {
+    document.documentElement.classList.toggle('is-offline', off);
+    if (off !== setupUpdates.off) { setupUpdates.off = off; if (setupUpdates.seen || off) toast(off ? t('offlineNote') : t('online'), 2600); setupUpdates.seen = true; }
+  } } });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      const ready = (w) => { const d = dialog('<h2>' + t('updReload') + '</h2><div class="row"><button class="btn primary" id="rl" type="button">' + t('reload') + '</button><button class="btn" id="rlx" type="button">' + t('updLater') + '</button></div>');
+        d.querySelector('#rl').onclick = () => { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload()); w.postMessage('SKIP_WAITING'); };
+        d.querySelector('#rlx').onclick = () => { d.classList.remove('open'); setTimeout(() => d.remove(), 300); }; };
+      if (reg.waiting && navigator.serviceWorker.controller) ready(reg.waiting);
+      reg.addEventListener('updatefound', () => { const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ready(w); }); });
+      setInterval(() => reg.update().catch(() => {}), 6 * 3600 * 1000);
+    }).catch(() => { /* offline cache is optional */ });
   }
 }
 main();

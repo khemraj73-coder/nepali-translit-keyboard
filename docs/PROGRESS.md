@@ -14,9 +14,18 @@
   - Blocked: the Hark GitHub App cannot write to this repo (push and PR merge return 403), so this work is committed on the local `daily/2026-12-29` branch and not yet pushed. Once the owner adds this repo to the Hark GitHub App, push the branch, open the PR, wait for CI, squash-merge, tag v0.2.0.
   - PR #5 (release assets) is superseded by the new release workflow; PR #3 conflicts with 0.1.2 Canvas changes and needs a rebase; PR #6 (native iOS keyboard) has a failing iOS job.
 
+- 2026-12-30 (0.3.0): update popup (Releases API, skip version), offline/online notice with backoff, web SW reload popup, no zips in Release, fit verified at 360/412/768/1366 with zero console errors.
+
+| Platform | Status |
+|---|---|
+| Android | partial (IME + preview APK, device QA pending) |
+| Web | full (PWA, offline) |
+| Windows/macOS/Linux | full (Electron, unsigned) |
+| iOS | none (no IPA yet) |
+
 ## Next steps
-1. Push daily/2026-12-29, CI green, squash merge, tag v0.2.0 and check every platform file is on the Release. Close PR #2/#5 as included.
-2. iOS: fix PR #6 (native Swift keyboard extension) or add a Capacitor iOS wrapper of the web keyboard producing an unsigned IPA.
-3. GitHub Pages deploy for the web keyboard (owner enables Pages with source "GitHub Actions"), then link it in README.
-4. Android IME: bring the soft-3D look to the Canvas keyboard (raised keys, Devanagari hints, dark theme) and add a suggestion strip.
-5. Rebase PR #3 (precomputed Canvas key labels) onto main.
+1. iOS: Capacitor wrapper or fix PR #6 for an unsigned .ipa.
+2. electron-updater (latest*.yml now published) for in-place install.
+3. GitHub Pages deploy of web/, link in README.
+4. Android: update popup with direct APK install; 3D Canvas keyboard + suggestion strip.
+5. Rebase PR #3; 3D app icon review.

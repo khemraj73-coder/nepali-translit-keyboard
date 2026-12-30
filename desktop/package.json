@@ -1,7 +1,7 @@
 {
   "name": "krb-nepali-keyboard-desktop",
   "productName": "KRB Nepali Keyboard",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "KRB नेपाली किबोर्ड: offline Roman to Devanagari keyboard for desktop",
   "main": "main.js",
   "author": "Khemraj Bhattarai <Khemraj73@gmail.com>",
@@ -21,12 +21,31 @@
     "appId": "io.github.khemraj73coder.translitkeyboard.desktop",
     "productName": "KRB Nepali Keyboard",
     "copyright": "Copyright © 2026 Khemraj Bhattarai (KRB)",
-    "files": ["main.js", "web/**/*"],
-    "directories": { "output": "release", "buildResources": "build" },
+    "files": [
+      "main.js",
+      "web/**/*"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
     "icon": "build/icon.png",
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "zip", "arch": ["x64"] }],
-      "artifactName": "KRB-Nepali-Keyboard-${version}-win.${ext}"
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "KRB-Nepali-Keyboard-${version}-win-portable.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -34,13 +53,34 @@
       "artifactName": "KRB-Nepali-Keyboard-Setup-${version}.${ext}"
     },
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }, { "target": "zip", "arch": ["arm64", "x64"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
       "category": "public.app-category.productivity",
       "identity": null,
       "artifactName": "KRB-Nepali-Keyboard-${version}-mac-${arch}.${ext}"
     },
     "linux": {
-      "target": [{ "target": "AppImage", "arch": ["x64"] }, { "target": "deb", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "category": "Utility;TextTools",
       "executableName": "krb-nepali-keyboard",
       "maintainer": "Khemraj Bhattarai <Khemraj73@gmail.com>",
@@ -48,7 +88,14 @@
       "synopsis": "Offline Roman to Devanagari Nepali keyboard",
       "description": "KRB Nepali Keyboard: type Roman Nepali and get Devanagari, fully offline."
     },
-    "appImage": { "artifactName": "KRB-Nepali-Keyboard-${version}-linux-${arch}.${ext}" },
-    "deb": { "artifactName": "krb-nepali-keyboard_${version}_${arch}.${ext}" }
+    "appImage": {
+      "artifactName": "KRB-Nepali-Keyboard-${version}-linux-${arch}.${ext}"
+    },
+    "deb": {
+      "artifactName": "krb-nepali-keyboard_${version}_${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "KRB-Nepali-Keyboard-${version}-win-portable.${ext}"
+    }
   }
 }
