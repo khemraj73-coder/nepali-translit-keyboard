@@ -41,7 +41,7 @@ Run `python tools/sync-from-translit.py /path/to/nepali-translit` to refresh the
 
 Khemraj Bhattarai · [Khemraj73@gmail.com](mailto:Khemraj73@gmail.com)
 
-MIT licensed. Provided as-is without warranty.
+Source-available, proprietary: Copyright (c) 2026 Khemraj Bhattarai. All rights reserved. See [LICENSE](LICENSE). Releases up to v0.3.0 remain MIT.
 
 ---
 

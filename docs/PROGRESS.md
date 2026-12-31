@@ -16,6 +16,8 @@
 
 - 2026-12-30 (0.3.0): update popup (Releases API, skip version), offline/online notice with backoff, web SW reload popup, no zips in Release, fit verified at 360/412/768/1366 with zero console errors.
 
+- 2026-12-31 (0.4.0): proprietary license, About, dictionary import/export, history, shortcuts, font size, single-instance desktop. Playwright 360/420/1280 light+dark, zero console errors; conformance + dictio tests pass.
+
 | Platform | Status |
 |---|---|
 | Android | partial (IME + preview APK, device QA pending) |

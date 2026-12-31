@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Proprietary-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai
 package io.github.khemraj73coder.translitkeyboard.ime
 

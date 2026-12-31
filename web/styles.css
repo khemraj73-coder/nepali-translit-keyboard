@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT · KRB · Khemraj Bhattarai
+/* SPDX-License-Identifier: LicenseRef-KRB-Proprietary-Source-Available · KRB · Khemraj Bhattarai
    "Himalayan dawn" soft-3D theme: porcelain surfaces, charcoal ridges, sunrise orange. */
 @font-face { font-family: "KRB Devanagari"; src: url("fonts/NotoSansDevanagari-Regular.woff") format("woff"); font-weight: 400; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }
 @font-face { font-family: "KRB Devanagari"; src: url("fonts/NotoSansDevanagari-SemiBold.woff") format("woff"); font-weight: 600 700; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }
@@ -149,3 +149,22 @@ textarea:focus, input:focus { box-shadow: inset 5px 5px 12px var(--lo), inset -5
 .is-offline .foot::after { content: '●'; color: var(--sun); }
 
 main, .card, .card > * { min-width: 0; } .out, .dict-list li { overflow-wrap: anywhere; } img, textarea, input { max-width: 100%; }
+
+/* v0.4.0: about, history, font controls, a11y */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 30; background: var(--sun); color: #fff; padding: 8px 14px; border-radius: 10px; text-decoration: none; }
+.skip:focus { top: 8px; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.fsz { display: inline-flex; gap: 8px; margin-left: auto; }
+.hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hist li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 14px; background: var(--bg);
+  box-shadow: inset 2px 2px 6px var(--lo), inset -2px -2px 6px var(--hi); }
+.hist span { overflow-wrap: anywhere; min-width: 0; }
+.modal .sheet h2 img { vertical-align: middle; border-radius: 10px; }
+.modal .sheet { backdrop-filter: blur(14px) saturate(1.2); background: color-mix(in srgb, var(--bg) 86%, transparent); border: 1px solid var(--hi); }
+.ver-line { margin: 0 0 6px; color: var(--muted); } .vcount { color: var(--sun); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.hl { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hl li { padding: 6px 12px; border-radius: 999px; font-size: .85rem; background: var(--surface); box-shadow: 3px 3px 8px var(--lo), -3px -3px 8px var(--hi); }
+.dev { display: grid; gap: 4px; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--sun) 14%, var(--bg)), var(--bg)); overflow-wrap: anywhere; font-size: .9rem; }
+.dev strong { font-size: 1.05rem; } .dev em { color: var(--muted); } .dev a { color: var(--sun); }
+.modal .sheet .row { margin-top: 12px; }

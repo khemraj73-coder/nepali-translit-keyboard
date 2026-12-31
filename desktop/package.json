@@ -1,11 +1,11 @@
 {
   "name": "krb-nepali-keyboard-desktop",
   "productName": "KRB Nepali Keyboard",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "KRB नेपाली किबोर्ड: offline Roman to Devanagari keyboard for desktop",
   "main": "main.js",
   "author": "Khemraj Bhattarai <Khemraj73@gmail.com>",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/khemraj73-coder/nepali-translit-keyboard",
   "private": true,
   "scripts": {
