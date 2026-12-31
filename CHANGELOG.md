@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 — 2026-12-31
+- License: now source-available proprietary (© 2026 Khemraj Bhattarai, all rights reserved); releases up to v0.3.0 stay MIT. Package metadata, SPDX headers, README and footer updated.
+- New: premium About dialog (glass, animated version, developer branding, license, update history).
+- New: personal dictionary export/import as JSON with strict validation (limits, no markup), unit-tested.
+- New: history of the last 10 copied/saved outputs with one-tap restore.
+- New: Tab accepts the first suggestion, Ctrl/Cmd+Enter copies, Esc closes dialogs.
+- New: output font size A−/A+ (remembered); Share button where the browser supports it.
+- New: update history recorded when update popups appear.
+- Accessibility: skip link, visible focus rings.
+- Desktop: single-instance lock and remembered window size.
+- Version 0.4.0 (versionCode 6).
+
 ## 0.3.0 — 2026-12-30
 - New: update popup (GitHub Releases API, skip version), offline/online notice with retry, web reload popup.
 - Release assets are direct app files, no zips.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Proprietary-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai (KRB)
 //
 // JavaScript port of translit-core/Transliterator.kt. It reads the same shared

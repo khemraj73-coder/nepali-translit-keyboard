@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Proprietary-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai (KRB)
 // Desktop shell for Windows, macOS and Linux: serves the offline web keyboard
 // from a private app:// origin so fetch(), ES modules and storage work.
@@ -12,10 +12,20 @@ protocol.registerSchemesAsPrivileged([
 ]);
 const WEB_ROOT = path.join(__dirname, "web");
 let win = null;
+// One window only: a second launch focuses the first.
+if (!app.requestSingleInstanceLock()) app.quit();
+app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+const fs = require("node:fs");
+const stateFile = () => path.join(app.getPath("userData"), "window-state.json");
+function loadState() {
+  try { const s = JSON.parse(fs.readFileSync(stateFile(), "utf8")); if (s.width >= 380 && s.height >= 620 && s.width <= 8000 && s.height <= 8000) return s; } catch { /* first run */ }
+  return { width: 1040, height: 900 };
+}
+function saveState() { try { if (win && !win.isMinimized() && !win.isMaximized()) { const { width, height } = win.getBounds(); fs.writeFileSync(stateFile(), JSON.stringify({ width, height })); } } catch { /* ignore */ } }
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1040, height: 900, minWidth: 380, minHeight: 620,
+    ...loadState(), minWidth: 380, minHeight: 620,
     backgroundColor: "#eef0f5", title: "KRB नेपाली किबोर्ड",
     icon: path.join(WEB_ROOT, "icons", "icon-512.png"), autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false }
@@ -27,6 +37,7 @@ function createWindow() {
   win.webContents.on("will-navigate", (event, url) => {
     if (!url.startsWith("app://")) { event.preventDefault(); if (/^(https?|mailto):/.test(url)) shell.openExternal(url); }
   });
+  win.on("close", saveState);
   win.on("closed", () => { win = null; });
   win.loadURL("app://keyboard/index.html");
 }

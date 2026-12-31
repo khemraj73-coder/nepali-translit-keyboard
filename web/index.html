@@ -16,6 +16,7 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
+<a class="skip" href="#roman" data-i18n="skip">मुख्य भागमा जानुहोस्</a>
 <div class="sky" aria-hidden="true"><div class="sun"></div><div class="ridge r1"></div><div class="ridge r2"></div></div>
 
 <header class="top">
@@ -24,12 +25,13 @@
     <span><strong data-i18n="appName">KRB नेपाली किबोर्ड</strong><small data-i18n="tagline">रोमनमा लेख्नुहोस्, देवनागरी पाउनुहोस्</small></span>
   </a>
   <div class="top-actions">
+    <button class="chip" id="aboutBtn" type="button" aria-label="About" data-i18n-title="about">ⓘ</button>
     <button class="chip" id="langBtn" type="button" aria-label="Language / भाषा">EN</button>
     <button class="chip" id="themeBtn" type="button" aria-label="Theme" data-i18n-title="theme">◐</button>
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="card tilt" id="writer">
     <div class="card-head">
       <label for="roman" class="label" data-i18n="romanLabel">रोमन नेपाली</label>
@@ -48,7 +50,9 @@
     <div class="actions">
       <button type="button" class="btn primary" id="copyBtn" data-i18n="copy">प्रतिलिपि</button>
       <button type="button" class="btn" id="saveBtn" data-i18n="save">.txt सेभ</button>
+      <button type="button" class="btn" id="shareBtn" data-i18n="share" hidden>सेयर</button>
       <button type="button" class="btn ghost" id="clearBtn" data-i18n="clear">खाली गर्नुहोस्</button>
+      <span class="fsz" role="group" aria-label="Font size"><button type="button" class="chip" id="fMinus" aria-label="A−">A−</button><button type="button" class="chip" id="fPlus" aria-label="A+">A+</button></span>
     </div>
   </section>
 
@@ -65,13 +69,23 @@
       <button class="btn primary" type="submit" data-i18n="add">थप्नुहोस्</button>
     </form>
     <ul class="dict-list" id="dictList"></ul>
+    <div class="actions">
+      <button type="button" class="btn" id="expBtn" data-i18n="exp">निर्यात (JSON)</button>
+      <button type="button" class="btn" id="impBtn" data-i18n="imp">आयात</button>
+      <input type="file" id="impFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <section class="card tilt" id="histCard" hidden>
+    <div class="card-head"><h2 data-i18n="history">हालका प्रतिलिपि</h2><button type="button" class="btn ghost" id="histClear" data-i18n="clear">खाली गर्नुहोस्</button></div>
+    <ul class="hist" id="histList"></ul>
   </section>
 </main>
 
 <footer class="foot">
   <img src="icons/icon-192.png" alt="KRB logo" width="28" height="28">
   <span>KRB · Khemraj Bhattarai · <a href="mailto:Khemraj73@gmail.com">Khemraj73@gmail.com</a></span>
-  <span class="muted" data-i18n="privacy">अफलाइन · कुनै ट्र्याकिङ छैन · MIT</span>
+  <span class="muted" data-i18n="privacy">अफलाइन · कुनै ट्र्याकिङ छैन · © KRB</span>
   <span class="muted" id="ver"></span>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

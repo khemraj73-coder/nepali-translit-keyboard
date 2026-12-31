@@ -1,10 +1,11 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Proprietary-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai (KRB)
 // Web keyboard UI. Everything runs locally; the only storage is this browser's localStorage.
 import { loadEngine } from './engine.js';
 import { startUpdateChecks } from './update.js';
+import { exportDict, parseImport, pushHistory } from './dictio.js';
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const $ = (id) => document.getElementById(id);
 const store = {
   get(k, d) { try { const v = localStorage.getItem('krb.kbd.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -17,10 +18,15 @@ const STR = {
     lenient: 'सहज', strict: 'कडा', placeholder: 'जस्तै: ma ghar jaanchu', outLabel: 'देवनागरी',
     copy: 'प्रतिलिपि', save: '.txt सेभ', clear: 'खाली गर्नुहोस्', myDict: 'मेरो शब्दकोश',
     myDictHelp: 'आफ्नै शब्द थप्नुहोस्। यो यही उपकरणमा मात्र बस्छ।', dRoman: 'रोमन', dDev: 'देवनागरी', add: 'थप्नुहोस्',
-    privacy: 'अफलाइन · कुनै ट्र्याकिङ छैन · MIT', copied: 'प्रतिलिपि भयो', cleared: 'खाली भयो', added: 'शब्द थपियो',
+    privacy: 'अफलाइन · कुनै ट्र्याकिङ छैन · © KRB', copied: 'प्रतिलिपि भयो', cleared: 'खाली भयो', added: 'शब्द थपियो',
     removed: 'हटाइयो', saved: 'फाइल सेभ भयो', theme: 'रङ', words: 'शब्द', chars: 'अक्षर', space: 'खाली ठाउँ',
     copyFail: 'प्रतिलिपि हुन सकेन', remove: 'हटाउनुहोस्', loadFail: 'डेटा लोड हुन सकेन',
     updTitle: 'नयाँ संस्करण आयो', updNow: 'अहिले अपडेट गर्नुहोस्', updLater: 'पछि', updSkip: 'यो संस्करण छोड्नुहोस्',
+ skip: 'मुख्य भागमा जानुहोस्', about: 'बारेमा', share: 'सेयर', exp: 'निर्यात (JSON)', imp: 'आयात', history: 'हालका प्रतिलिपि',
+    imported: 'शब्द थपिए', importBad: 'फाइल मिलेन', skipped: 'छोडिए', restore: 'फिर्ता ल्याउनुहोस्', close: 'बन्द', aboutVer: 'संस्करण',
+    aboutDesc: 'पूर्ण अफलाइन रोमन→देवनागरी किबोर्ड: Android, वेब, Windows, macOS, Linux।', hl1: 'पूर्ण अफलाइन', hl2: 'कुनै ट्र्याकिङ छैन', hl3: 'आफ्नै शब्दकोश',
+    hl4: 'सबै स्क्रिनमा फिट', license: 'लाइसेन्स', licText: 'Source-available proprietary · © 2026 Khemraj Bhattarai · सर्वाधिकार सुरक्षित', updHist: 'अपडेट इतिहास', noneYet: 'अहिलेसम्म केही छैन',
+    keys: 'सर्टकट: Ctrl+Enter प्रतिलिपि · Tab पहिलो सुझाव · Esc बन्द', tooBig: 'फाइल धेरै ठूलो छ',
     updReload: 'नयाँ संस्करण तयार छ', reload: 'रिलोड', offlineNote: 'इन्टरनेट छैन — जोडिएपछि आफैं हुन्छ', online: 'इन्टरनेट जोडियो', whatsNew: 'के नयाँ छ',
   },
   en: {
@@ -28,10 +34,15 @@ const STR = {
     lenient: 'Lenient', strict: 'Strict', placeholder: 'e.g. ma ghar jaanchu', outLabel: 'Devanagari',
     copy: 'Copy', save: 'Save .txt', clear: 'Clear', myDict: 'My dictionary',
     myDictHelp: 'Add your own words. They stay on this device only.', dRoman: 'roman', dDev: 'देवनागरी', add: 'Add',
-    privacy: 'Offline · no tracking · MIT', copied: 'Copied', cleared: 'Cleared', added: 'Word added',
+    privacy: 'Offline · no tracking · © KRB', copied: 'Copied', cleared: 'Cleared', added: 'Word added',
     removed: 'Removed', saved: 'File saved', theme: 'Theme', words: 'words', chars: 'characters', space: 'space',
     copyFail: 'Could not copy', remove: 'Remove', loadFail: 'Could not load data',
     updTitle: 'New version available', updNow: 'Update now', updLater: 'Later', updSkip: 'Skip this version',
+ skip: 'Skip to main content', about: 'About', share: 'Share', exp: 'Export (JSON)', imp: 'Import', history: 'Recent copies',
+    imported: 'words added', importBad: 'File not recognised', skipped: 'skipped', restore: 'Restore', close: 'Close', aboutVer: 'Version',
+    aboutDesc: 'A fully offline Roman→Devanagari keyboard for Android, web, Windows, macOS and Linux.', hl1: 'Fully offline', hl2: 'No tracking', hl3: 'Personal dictionary',
+    hl4: 'Fits every screen', license: 'License', licText: 'Source-available proprietary · © 2026 Khemraj Bhattarai · All rights reserved', updHist: 'Update history', noneYet: 'Nothing yet',
+    keys: 'Shortcuts: Ctrl+Enter copy · Tab first suggestion · Esc close', tooBig: 'File is too large',
     updReload: 'A new version is ready', reload: 'Reload', offlineNote: 'No internet — it will happen on its own once connected', online: 'Back online', whatsNew: "What's new",
   },
 };
@@ -156,6 +167,55 @@ function renderDict() {
   }
 }
 
+
+let history = store.get('hist', []);
+function remember() { history = pushHistory(history, roman.value, out.textContent); store.set('hist', history); renderHistory(); }
+function renderHistory() {
+  const ul = $('histList'); ul.replaceChildren(); $('histCard').hidden = history.length === 0;
+  for (const h of history) {
+    const li = document.createElement('li');
+    const sp = document.createElement('span'); sp.lang = 'ne'; sp.textContent = h.out.length > 80 ? h.out.slice(0, 80) + '…' : h.out;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = t('restore');
+    b.addEventListener('click', () => { roman.value = h.roman; render(); roman.focus(); });
+    li.append(sp, b); ul.append(li);
+  }
+}
+
+function setFont(delta) {
+  const size = Math.min(2.2, Math.max(1, +(store.get('font', 1.4) + delta).toFixed(2)));
+  store.set('font', size); out.style.fontSize = size + 'rem';
+}
+
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function showAbout() {
+  const upd = store.get('updhist', []);
+  const d = dialog('<h2><img src="icons/icon-192.png" alt="" width="40" height="40"> ' + t('appName') + '</h2>' +
+    '<p class="ver-line">' + t('aboutVer') + ' <b class="vcount" data-v="' + VERSION + '">v' + VERSION + '</b></p>' +
+    '<p>' + t('aboutDesc') + '</p>' +
+    '<ul class="hl"><li>' + t('hl1') + '</li><li>' + t('hl2') + '</li><li>' + t('hl3') + '</li><li>' + t('hl4') + '</li></ul>' +
+    '<div class="dev"><strong>Khemraj Bhattarai · KRB</strong><span>Developer • Builder • Innovator</span>' +
+    '<em>AI-powered software builder passionate about creating innovative applications, smart solutions, and open-source projects.</em>' +
+    '<span>🚀 Dream • Code • Build • Share.</span><span>Turning Ideas into Digital Reality.</span>' +
+    '<a href="mailto:Khemraj73@gmail.com">Khemraj73@gmail.com</a> · <a target="_blank" rel="noopener" href="https://github.com/Khemraj73-coder">GitHub @Khemraj73-coder</a> · ' +
+    '<a target="_blank" rel="noopener" href="https://github.com/khemraj73-coder/nepali-translit-keyboard">Repo</a></div>' +
+    '<h3>' + t('license') + '</h3><p class="muted">' + t('licText') + '</p>' +
+    '<h3>' + t('updHist') + '</h3><p class="muted">' + (upd.length ? upd.map((u) => 'v' + esc(u)).join(' · ') : t('noneYet')) + '</p>' +
+    '<p class="muted">' + t('keys') + '</p>' +
+    '<div class="row"><button class="btn primary" id="abClose" type="button">' + t('close') + '</button></div>');
+  d.querySelector('#abClose').onclick = () => closeDialog(d); d.querySelector('#abClose').focus();
+  const v = d.querySelector('.vcount');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const parts = VERSION.split('.').map(Number), t0 = performance.now();
+    const tick = (n) => { const p = Math.min(1, (n - t0) / 700); v.textContent = 'v' + parts.map((x) => Math.round(x * p)).join('.'); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+}
+function closeDialog(d) { d.classList.remove('open'); setTimeout(() => d.remove(), 300); $('aboutBtn').focus(); }
+
 function setupTilt() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -175,6 +235,25 @@ function setupTilt() {
 }
 
 function wire() {
+  $('aboutBtn').addEventListener('click', showAbout);
+  $('fMinus').addEventListener('click', () => setFont(-0.1)); $('fPlus').addEventListener('click', () => setFont(0.1));
+  if (navigator.share) { $('shareBtn').hidden = false; $('shareBtn').addEventListener('click', () => navigator.share({ text: out.textContent }).then(remember).catch(() => {})); }
+  $('histClear').addEventListener('click', () => { history = []; store.set('hist', history); renderHistory(); toast(t('cleared')); });
+  $('expBtn').addEventListener('click', () => { download('krb-dictionary.json', exportDict(userDict, VERSION), 'application/json'); toast(t('saved')); });
+  $('impBtn').addEventListener('click', () => $('impFile').click());
+  $('impFile').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (f.size > 512 * 1024) { toast(t('tooBig')); return; }
+    const r = parseImport(await f.text(), userDict);
+    if (r.error) { toast(t('importBad')); return; }
+    userDict = r.words; store.set('dict', userDict); renderDict(); render();
+    toast(`${r.added} ${t('imported')}` + (r.skipped ? ` · ${r.skipped} ${t('skipped')}` : ''), 2600);
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); $('copyBtn').click(); }
+    else if (e.key === 'Escape') { const m = document.querySelector('.modal.open'); if (m) closeDialog(m); }
+    else if (e.key === 'Tab' && !e.shiftKey && e.target === roman) { const first = sugg.querySelector('.sg'); if (first && currentWord().length >= 2) { e.preventDefault(); first.click(); } }
+  });
   roman.addEventListener('input', render);
   roman.addEventListener('click', render);
   roman.addEventListener('keyup', (e) => { if (e.key.startsWith('Arrow')) render(); });
@@ -193,12 +272,12 @@ function wire() {
     render();
   }));
   $('copyBtn').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(out.textContent); toast(t('copied')); } catch { toast(t('copyFail')); }
+    try { await navigator.clipboard.writeText(out.textContent); remember(); toast(t('copied')); } catch { toast(t('copyFail')); }
   });
   $('saveBtn').addEventListener('click', () => {
     const blob = new Blob([out.textContent], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'krb-nepali.txt'; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(t('saved'));
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000); remember(); toast(t('saved'));
   });
   $('clearBtn').addEventListener('click', () => { roman.value = ''; render(); roman.focus(); toast(t('cleared')); });
   $('langBtn').addEventListener('click', () => { lang = lang === 'ne' ? 'en' : 'ne'; store.set('lang', lang); applyLang(); buildKeyboard(); });
@@ -217,9 +296,10 @@ async function main() {
   document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.mode === mode)));
   $('ver').textContent = 'v' + VERSION;
   roman.value = store.get('draft', 'ma ghar jaanchu');
+  setFont(0); renderHistory();
   wire(); setupTilt();
   try { engine = await loadEngine(); } catch (err) { out.textContent = t('loadFail'); console.warn(err); }
-  applyLang(); buildKeyboard(); render();
+  applyLang(); buildKeyboard(); render(); renderHistory();
   setupUpdates();
 }
 
@@ -231,6 +311,7 @@ function dialog(html) {
 const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function showUpdate(info) {
+  { const h = store.get('updhist', []); if (!h.includes(info.version)) store.set('updhist', [info.version, ...h].slice(0, 10)); }
   const notes = esc(info.notes.split(/\*\*English\*\*/)[lang === 'en' && /\*\*English\*\*/.test(info.notes) ? 1 : 0].replace(/^## .*$/m, '').replace(/\*\*/g, '').trim().slice(0, 700));
   const d = dialog('<h2>' + t('updTitle') + ' · v' + esc(info.version) + '</h2><h3>' + t('whatsNew') + '</h3><pre class="notes">' + notes +
     '</pre><div class="row"><a class="btn primary" id="updGo" target="_blank" rel="noopener" href="' + esc(info.direct || info.url) + '">' + t('updNow') +

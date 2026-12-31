@@ -2,7 +2,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.plugin.compose
 android {
  namespace="io.github.khemraj73coder.translitkeyboard"
  compileSdk=36
- defaultConfig { applicationId="io.github.khemraj73coder.translitkeyboard"; minSdk=24; targetSdk=37; versionCode=5; versionName="0.3.0" }
+ defaultConfig { applicationId="io.github.khemraj73coder.translitkeyboard"; minSdk=24; targetSdk=37; versionCode=6; versionName="0.4.0" }
  buildFeatures { compose=true }
 }
 dependencies {

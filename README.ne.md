@@ -16,7 +16,7 @@ INTERNET अनुमति, tracking वा cloud छैन। किबोर�
 
 Khemraj Bhattarai · Khemraj73@gmail.com
 
-MIT लाइसेन्स; कुनै वारेन्टीबिना उपलब्ध।
+Source-available proprietary लाइसेन्स (© 2026 Khemraj Bhattarai, सर्वाधिकार सुरक्षित); v0.3.0 सम्मका release MIT मै रहन्छन्।
 
 ---
 
