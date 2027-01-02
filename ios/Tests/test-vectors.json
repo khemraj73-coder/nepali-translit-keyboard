@@ -1,0 +1,74 @@
+[
+  {
+    "input": "ma",
+    "expected": "म"
+  },
+  {
+    "input": "ghar",
+    "expected": "घर"
+  },
+  {
+    "input": "timi",
+    "expected": "तिमी"
+  },
+  {
+    "input": "nepal",
+    "expected": "नेपाल"
+  },
+  {
+    "input": "ramro",
+    "expected": "राम्रो"
+  },
+  {
+    "input": "kaathmaadau",
+    "expected": "काठमाडौं"
+  },
+  {
+    "input": "ma ghar jaanchu",
+    "expected": "म घर जान्छु"
+  },
+  {
+    "input": "namaste",
+    "expected": "नमस्ते"
+  },
+  {
+    "input": "Tapaiko",
+    "expected": "तपाईंको"
+  },
+  {
+    "input": "hajurko",
+    "expected": "हजुरको"
+  },
+  {
+    "input": "sampurna",
+    "expected": "सम्पूर्ण"
+  },
+  {
+    "input": "sampoorna",
+    "expected": "सम्पूर्ण"
+  },
+  {
+    "input": "xa",
+    "expected": "छ"
+  },
+  {
+    "input": "Tapaiko ghar ramro xa",
+    "expected": "तपाईंको घर राम्रो छ"
+  },
+  {
+    "input": "ghar ma",
+    "expected": "घरमा"
+  },
+  {
+    "input": "mero ghar ma",
+    "expected": "मेरो घरमा"
+  },
+  {
+    "input": "ra ma",
+    "expected": "र म"
+  },
+  {
+    "input": "namaste.",
+    "expected": "नमस्ते।"
+  }
+]

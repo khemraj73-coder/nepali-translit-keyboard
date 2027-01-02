@@ -1,0 +1,72 @@
+name: NepaliTranslit
+options:
+  bundleIdPrefix: com.krbstudio
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGNING_ALLOWED: "NO"
+targets:
+  NepaliTranslit:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/App
+      - path: Sources/Shared
+      - path: Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.krbstudio.nepalitranslit
+        PRODUCT_NAME: NepaliTranslit
+        INFOPLIST_KEY_CFBundleDisplayName: Nepali Translit
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+    dependencies:
+      - target: NepaliKeyboard
+        embed: true
+  NepaliKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/Keyboard
+      - path: Sources/Shared
+      - path: Resources
+    info:
+      path: Keyboard-Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.krbstudio.nepalitranslit.keyboard
+        PRODUCT_NAME: NepaliKeyboard
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+  NepaliTranslitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+      - path: Resources
+    dependencies:
+      - target: NepaliTranslit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.krbstudio.nepalitranslit.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/NepaliTranslit.app/NepaliTranslit"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  NepaliTranslit:
+    build:
+      targets:
+        NepaliTranslit: all
+        NepaliKeyboard: all
+        NepaliTranslitTests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - NepaliTranslitTests
